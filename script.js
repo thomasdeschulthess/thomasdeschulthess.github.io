@@ -163,20 +163,58 @@ const projectContent = {
   "lunahack": {
     "role": "Five-person team developing a 25-year lunar settlement proposal. Responsible for the mining-system concept and feasibility calculations, with additional contributions to costing and logistics.",
     "details": [
-        "Won the Technical Feasibility category award, developing a proposal to support 20 permanent lunar residents within a programme budget of $20 billion per year.",
-        "Developed a five-rover autonomous water-ice mining concept, linking excavation throughput, water recovery, battery capacity and charging requirements. Estimated approximately 45 tonnes of water annually under the proposed operating assumptions.",
-        "Sized a preliminary 2-tonne rover with a 300 kWh battery and a target recovery of 55 kg of water per sortie, assessing the trade-offs between payload, extraction energy and operating time.",
-        "Worked across the team’s power, habitation and transport workstreams to integrate mining operations with nuclear-powered charging, central storage and resource delivery. Incorporated staggered rover charging to manage peak electrical demand.",
-        "Assessed an organiser-imposed 18-month rocket grounding against the phased launch schedule, establishing that the proposed mission sequence could be retained without major replanning."
+      "Won the Technical Feasibility category award, developing a proposal to support 20 permanent lunar residents within a programme budget of $20 billion per year.",
+      "Developed a five-rover autonomous water-ice mining concept, linking excavation throughput, water recovery, battery capacity and charging requirements. Estimated approximately 45 tonnes of water annually under the proposed operating assumptions.",
+      "Sized a preliminary 2-tonne rover with a 300 kWh battery and a target recovery of 55 kg of water per sortie, assessing the trade-offs between payload, extraction energy and operating time.",
+      "Worked across the team’s power, habitation and transport workstreams to integrate mining operations with nuclear-powered charging, central storage and resource delivery. Incorporated staggered rover charging to manage peak electrical demand.",
+      "Assessed an organiser-imposed 18-month rocket grounding against the phased launch schedule, establishing that the proposed mission sequence could be retained without major replanning."
+    ],
+    "gallery": [
+      {
+        "src": "assets/lunahack-event-photo.jpg",
+        "alt": "LunaHack participants gathered in front of the event screens at the closing session",
+        "caption": "LunaHack 2026 closing group photograph. Our five-person team, Space Esso, received the Technical Feasibility category award."
+      }
     ]
-},
+  },
   "flywheel": {
-    "role": "Early-stage structures-team work within Imperial College Space Society’s flywheel control demonstrator project.",
+    "role": "Structures team member on Bad Attitude, Imperial College Space Society’s two-axis reaction-wheel demonstrator. Completed the team’s Preliminary Design Review presentation on 30 November 2026, covering mechanical design, manufacturing detail and structural analysis.",
+    "summary": "Structures-team CAD, flywheel sizing and FEA for a two-axis reaction-wheel demonstrator, presented at Preliminary Design Review.",
+    "label": "PDR COMPLETED",
+    "tags": "Autodesk Fusion · Mechanical design · FEA · Design for manufacture · Reaction wheels",
     "details": [
-      "Structures team member on a demonstrator intended to show how flywheels can control satellite attitude.",
-      "The project brief targets two-axis control within a 1U envelope (10 × 10 × 10 cm), integrating flywheels, motors and electronics. These are project requirements rather than demonstrated performance.",
-      "Initial work has focused on Autodesk Fusion CAD, including exploration of generative-design tools and FEA. Mechanical design and structural analysis remain in progress."
-    ]
+      "Presented the structures work at the team’s Preliminary Design Review, developing a 100 × 100 × 100 mm demonstrator with two orthogonal reaction wheels and a pinpoint balance stand.",
+      "Developed the Fusion CAD assembly around a lattice cage, base tray, motor mounts and battery-management-system carrier. Used section views to check component packaging, fastening interfaces and the position of the centre of mass.",
+      "Prepared component drawings and assembly details for PLA 3D printing, including 2.4 mm frame walls, reinforced 4.1 mm motor walls, a bolted cage-to-base lap joint, captive nuts and heat-set inserts.",
+      "Sized 61 mm reaction wheels with steel ballast using gravitational tipping torque and angular-momentum requirements. The proposed wheel inertia of approximately 5.0 × 10⁻⁵ kg m² provided about 1.4 times the calculated requirement for recovering a 1.5° tilt.",
+      "Assessed gravity and motor stall torque, plus side and top toppling load cases represented by an equivalent static acceleration of approximately 101 g. The side case predicted a minimum safety factor of 2.01 and maximum displacement of 0.57 mm; the impact load estimate assumed a 1.7 mm stopping distance.",
+      "Checked the ballasted wheel at a calculated maximum speed of 2,117 rpm, predicting 4.85 MPa peak stress and a minimum safety factor of 7.2. Compiled a CAD mass and cost breakdown: approximately 669 g for the cube, with £39.90 in structural material and hardware allowances, excluding unconfirmed electronics costs."
+    ],
+    "sections": [
+      {
+        "heading": "Design status",
+        "bullets": [
+          "PDR results are CAD, analytical and finite element predictions rather than physical test measurements. Manufacturing, assembly and experimental validation are the next stages."
+        ]
+      }
+    ],
+    "gallery": [
+      {
+        "src": "assets/icss-pdr-exploded.png",
+        "alt": "Exploded CAD view showing the cage, two reaction wheels and motors, battery carrier and base tray",
+        "caption": "Team PDR, slide 15: exploded assembly and fastening interfaces."
+      },
+      {
+        "src": "assets/icss-pdr-side-impact.png",
+        "alt": "Side-topple equivalent-static FEA results showing stress, safety factor and displacement",
+        "caption": "Team PDR, slide 27: equivalent-static side-topple load case (approximately 101 g). Predicted minimum safety factor 2.01 and maximum displacement 0.57 mm; not a physical impact test."
+      }
+    ],
+    "detailImage": {
+      "src": "assets/icss-pdr-assembly.png",
+      "alt": "Annotated team PDR CAD assembly of the two-axis reaction-wheel demonstrator and balance stand"
+    },
+    "imageCaption": "Team Preliminary Design Review, 30 November 2026: 100 mm demonstrator CAD assembly and balance stand."
   },
   "materials": {
     "role": "Laboratory investigation of metallic-alloy and polymer behaviour using strain gauges, tensile tests and Vickers hardness measurements.",
@@ -280,14 +318,15 @@ const projectContent = {
 };
 projects.forEach(project=>Object.assign(project,projectContent[project.visual]||{}));
 Object.entries(projectContent).forEach(([key,value])=>{if(value.image)projectImages[key]=value.image;});
-const projectOrder = ['turbine','tunnel','lunahack','aircraft','beam','cfd','wing','materials','membrane','flywheel'];
+const projectOrder = ['turbine','lunahack','tunnel','aircraft','beam','cfd','wing','membrane','materials','flywheel'];
 projects.sort((a,b)=>projectOrder.indexOf(a.visual)-projectOrder.indexOf(b.visual));
 const gallery=document.getElementById('project-grid');
 projects.forEach((project,index)=>{
  const card=document.createElement('article');card.className='project-card card-'+project.visual;
- const image=projectImages[project.visual];
+ const image=project.visual==='turbine' ? {src:'assets/turbine-blades.jpg',alt:'Manufactured wooden turbine blades and metal hub in the workshop'} : projectImages[project.visual];
  const media=image ? `<img class="project-photo ${image.logo?'project-logo':''}" src="${image.src}" alt="${image.alt}" loading="lazy">` : illustration(project.visual,index);
- card.innerHTML=`<button class="project-button" aria-haspopup="dialog" aria-label="Explore ${project.title}"><div class="project-visual">${media}<div class="visual-top"><span>${project.type}</span><span>${project.date}</span></div>${image ? '' : '<span class="visual-caption">ILLUSTRATION</span>'}<div class="project-overlay"><p>${project.summary}</p><span>View details</span></div></div><div class="project-title"><h3>${project.title}</h3><span aria-hidden="true">↗</span></div><p class="project-meta">${project.context}</p></button>`;
+ const award=project.visual==='turbine'?'1st place · 24 teams':project.visual==='lunahack'?'Technical Feasibility award':'';
+ card.innerHTML=`<button class="project-button" aria-haspopup="dialog" aria-label="Explore ${project.title}"><div class="project-visual">${media}${award?`<span class="award-badge">${award}</span>`:''}<div class="project-overlay"><span>View project <span aria-hidden="true">↗</span></span></div></div><div class="project-info"><div class="card-kicker"><span>${project.type}</span><span>${project.date}</span></div><div class="project-title"><h3>${project.title}</h3><span class="card-arrow" aria-hidden="true">↗</span></div><p class="project-meta">${project.context}</p></div></button>`;
  card.querySelector('button').addEventListener('click',()=>openProject(project));gallery.append(card);
 });
 const dialog=document.getElementById('project-dialog');
@@ -317,7 +356,7 @@ function openProject(project){
    links.append(link);
   });content.append(links);
  }
- const image=projectImages[project.visual];
+ const image=project.detailImage||projectImages[project.visual];
  if(image)addFigure(content,image,project.imageCaption,'detail-figure primary-figure'+(image.logo?' logo-figure':''));
  if(project.details.length)addBullets(content,project.details);
  (project.sections||[]).forEach(section=>{
@@ -339,22 +378,3 @@ dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{document.body.style.overflow='';});
 dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
 
-// Size each collage tile from its uncropped image and text, rather than fixed heights.
-let collageFrame;
-function layoutCollage(){
- cancelAnimationFrame(collageFrame);
- collageFrame=requestAnimationFrame(()=>{
-  const style=getComputedStyle(gallery);
-  const unit=parseFloat(style.gridAutoRows);
-  const gap=parseFloat(style.rowGap);
-  if(!Number.isFinite(unit))return;
-  gallery.querySelectorAll('.project-card').forEach(card=>{
-   const height=card.querySelector('.project-button').getBoundingClientRect().height+2;
-   card.style.gridRowEnd='span '+Math.ceil((height+gap)/(unit+gap));
-  });
- });
-}
-gallery.querySelectorAll('img').forEach(img=>img.addEventListener('load',layoutCollage));
-new ResizeObserver(layoutCollage).observe(gallery);
-document.fonts.ready.then(layoutCollage);
-layoutCollage();
