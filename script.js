@@ -318,7 +318,7 @@ const projectContent = {
 };
 projects.forEach(project=>Object.assign(project,projectContent[project.visual]||{}));
 Object.entries(projectContent).forEach(([key,value])=>{if(value.image)projectImages[key]=value.image;});
-const projectOrder = ['turbine','lunahack','tunnel','aircraft','beam','cfd','wing','membrane','materials','flywheel'];
+const projectOrder = ['turbine','lunahack','flywheel','aircraft','beam','cfd','wing','membrane','materials','tunnel'];
 projects.sort((a,b)=>projectOrder.indexOf(a.visual)-projectOrder.indexOf(b.visual));
 const gallery=document.getElementById('project-grid');
 projects.forEach((project,index)=>{
